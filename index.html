@@ -6,12 +6,14 @@
   【修改指南】用 Ctrl+F 搜尋以下關鍵字即可找到對應位置：
 
   1. 改文字      → 直接搜尋現有文字（例如「我們的支持」）
-  2. 改顏色      → 搜尋「:root」修改調色盤
+  2. 改顏色      → 搜尋「:root」修改調色盤（現為天藍色主題）
   3. 未來計劃    → 搜尋「programs = [」加減計劃
   4. 留言範例    → 搜尋「defaultMsgs = [」
   5. 手寫信相片  → 搜尋「letters = [」＋相片放同一資料夾
   6. 聯絡方式    → 搜尋「info@example.org」替換
   7. 熱線號碼    → 搜尋「緊急求助資源」核實更新
+  8. 留言認證    → 搜尋「驗證碼」修改手機號碼認證流程
+  9. 跑馬燈速度  → 搜尋「marqueeScroll」調整手寫信牆速度（目前 80 秒一圈）
   ───────────────────────────────────────────────────────
   ※ 修改前務必備份！存檔編碼：UTF-8
   ═══════════════════════════════════════════════════════
@@ -21,24 +23,24 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>港生海外留學支援計劃</title>
-<meta name="description" content="港生海外留學支援計劃——陪伴每一位在香港以外升學的香港學生：情緒支持、寄物支援、同路人加油信、緊急求助資源。" />
+<meta name="description" content="港生海外留學支援計劃——陪伴每一位在香港以外升學的香港學生：情緒支持、寄物支援、同路人加留言、緊急求助資源。" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --deep:#713F12;
-    --primary:#B45309;
+    --deep:#0C4A6E;
+    --primary:#0369A1;
     --accent:#EA580C;
     --sun:#F59E0B;
     --sun-bright:#FACC15;
-    --sun-pale:#FEF3C7;
+    --sun-pale:#E0F2FE;
     --sky:#0EA5E9;
-    --bg:#FFFBEB;
-    --text:#57534E;
-    --muted:#A8A29E;
+    --bg:#F0F9FF;
+    --text:#334155;
+    --muted:#64748B;
     --card:#FFFFFF;
     --radius:16px;
-    --shadow:0 6px 24px rgba(217,119,6,.14);
+    --shadow:0 6px 24px rgba(2,132,199,.16);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -51,8 +53,8 @@
   /* ===== 導覽列 ===== */
   header{
     position:sticky;top:0;z-index:100;
-    background:rgba(255,251,235,.92);backdrop-filter:blur(8px);
-    border-bottom:1px solid rgba(245,158,11,.22);
+    background:rgba(240,249,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(14,165,233,.25);
   }
   .nav{
     max-width:1100px;margin:0 auto;padding:14px 24px;
@@ -73,7 +75,7 @@
   /* ===== Hero ===== */
   .hero{
     position:relative;overflow:hidden;
-    background:linear-gradient(170deg,#FEF9C3 0%,#FEF08A 40%,#FDE047 100%);
+    background:linear-gradient(170deg,#E0F2FE 0%,#BAE6FD 40%,#7DD3FC 100%);
     color:var(--deep);padding:110px 24px 120px;text-align:center;
   }
   .sun{position:absolute;top:-80px;right:-80px;width:320px;height:320px;z-index:0;pointer-events:none}
@@ -111,19 +113,19 @@
     display:inline-block;background:rgba(255,255,255,.78);
     border:1px solid rgba(255,255,255,.95);
     padding:7px 20px;border-radius:999px;font-size:.9rem;font-weight:700;
-    letter-spacing:.04em;color:#92400E;
+    letter-spacing:.04em;color:#0C4A6E;
   }
   .hero h1{
     font-size:clamp(1.7rem,6vw,3.4rem);font-weight:900;letter-spacing:.08em;
     margin-top:26px;color:var(--deep);
-    text-shadow:0 3px 0 rgba(255,255,255,.55),0 10px 30px rgba(245,158,11,.35);
+    text-shadow:0 3px 0 rgba(255,255,255,.55),0 10px 30px rgba(2,132,199,.30);
   }
-  .hero .en{margin-top:12px;font-size:.85rem;opacity:.6;letter-spacing:.2em;color:#92400E}
+  .hero .en{margin-top:12px;font-size:.85rem;opacity:.6;letter-spacing:.2em;color:#0C4A6E}
   .hero p.lead{max-width:620px;margin:26px auto 0;font-size:1.08rem;color:var(--deep)}
   .hero .chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   .chip{
     background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);
-    padding:6px 16px;border-radius:999px;font-size:.9rem;color:#92400E;font-weight:500;
+    padding:6px 16px;border-radius:999px;font-size:.9rem;color:#0C4A6E;font-weight:500;
   }
   .hero .cta{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .btn{
@@ -132,7 +134,7 @@
   }
   .btn-accent{background:var(--accent);color:#fff}
   .btn-accent:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(234,88,12,.38)}
-  .btn-ghost{background:rgba(255,255,255,.75);color:#92400E;border:1.5px solid rgba(146,64,14,.35)}
+  .btn-ghost{background:rgba(255,255,255,.75);color:#0C4A6E;border:1.5px solid rgba(12,74,110,.35)}
   .btn-ghost:hover{background:#fff}
 
   /* ===== 通用區塊 ===== */
@@ -152,7 +154,7 @@
     box-shadow:var(--shadow);border-top:4px solid var(--sun-bright);
     transition:transform .25s,box-shadow .25s;
   }
-  .support-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(245,158,11,.28)}
+  .support-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(2,132,199,.28)}
   .support-card .icon{font-size:1.8rem}
   .support-card h3{margin:10px 0 6px;font-size:1.08rem;color:var(--primary)}
   .support-card p{font-size:.93rem;color:var(--muted)}
@@ -181,19 +183,19 @@
   #pack{background:#fff}
   .pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
   .pack-card{
-    background:linear-gradient(160deg,#FFFEFA,#FEF3C7);
-    border:1px solid #FDE68A;border-radius:var(--radius);
+    background:linear-gradient(160deg,#F8FDFF,#E0F2FE);
+    border:1px solid #BAE6FD;border-radius:var(--radius);
     padding:24px 20px;box-shadow:var(--shadow);
     transition:transform .25s,box-shadow .25s;
   }
-  .pack-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(245,158,11,.26)}
+  .pack-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(2,132,199,.26)}
   .pack-card .icon{font-size:1.9rem}
   .pack-card h3{margin:10px 0 6px;font-size:1.05rem;color:var(--primary)}
   .pack-card p{font-size:.9rem;color:var(--muted);line-height:1.75}
   .pack-tips{
-    margin-top:34px;background:linear-gradient(150deg,#FEF3C7,#FDE68A);
-    border:1px solid #FDE68A;border-radius:var(--radius);
-    padding:26px 30px;color:#713F12;
+    margin-top:34px;background:linear-gradient(150deg,#E0F2FE,#BAE6FD);
+    border:1px solid #BAE6FD;border-radius:var(--radius);
+    padding:26px 30px;color:#0C4A6E;
   }
   .pack-tips h3{font-size:1.05rem;font-weight:900;margin-bottom:8px}
   .pack-tips ul{margin-top:6px;padding-left:0;list-style:none}
@@ -202,19 +204,19 @@
   /* ===== 陽光小語 ===== */
   .tips-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
   .tip{
-    background:linear-gradient(160deg,#FFFEFA,#FEF3C7);
-    border:1px solid #FDE68A;border-radius:var(--radius);
+    background:linear-gradient(160deg,#F8FDFF,#E0F2FE);
+    border:1px solid #BAE6FD;border-radius:var(--radius);
     padding:26px 22px;box-shadow:var(--shadow);
     transition:transform .25s;
   }
   .tip:hover{transform:translateY(-5px)}
   .tip .icon{font-size:1.7rem}
-  .tip p{margin-top:10px;font-size:.95rem;color:#713F12;font-weight:500;line-height:1.7}
+  .tip p{margin-top:10px;font-size:.95rem;color:#0C4A6E;font-weight:500;line-height:1.7}
 
   /* ===== 語句帶 ===== */
   .statement{
-    background:linear-gradient(150deg,#FDE047,#FBBF24);
-    color:#713F12;text-align:center;padding:90px 24px;
+    background:linear-gradient(150deg,#38BDF8,#0EA5E9);
+    color:#082F49;text-align:center;padding:90px 24px;
   }
   .statement .icon{font-size:2.6rem}
   .statement p{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;letter-spacing:.1em;margin-top:14px}
@@ -227,7 +229,7 @@
   }
   .feature .info{padding:44px 40px}
   .tag{
-    display:inline-block;background:rgba(245,158,11,.16);color:#B45309;
+    display:inline-block;background:rgba(14,165,233,.14);color:#0369A1;
     font-size:.8rem;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:14px;
   }
   .feature h3{font-size:1.5rem;font-weight:900;color:var(--primary)}
@@ -236,29 +238,62 @@
   .feature li{padding:7px 0;display:flex;gap:10px;font-size:.97rem}
   .feature li::before{content:'✔';color:var(--accent);font-weight:900}
   .feature .visual{
-    background:linear-gradient(150deg,#FDE047,#FBBF24);
-    display:grid;place-items:center;padding:40px;color:#713F12;text-align:center;
+    background:linear-gradient(150deg,#38BDF8,#0EA5E9);
+    display:grid;place-items:center;padding:40px;color:#082F49;text-align:center;
   }
   .feature .visual .big{font-size:3.4rem}
   .feature .visual .word{margin-top:10px;font-weight:700;letter-spacing:.14em}
 
-  /* ===== 同路人加油信 ===== */
-  #letters{background:linear-gradient(180deg,#FEF9C3 0%,var(--bg) 100%)}
+  /* ===== 同路人加留言 ===== */
+  #letters{background:linear-gradient(180deg,#E0F2FE 0%,var(--bg) 100%)}
   .board-subtitle{
     margin-top:52px;font-size:1.25rem;font-weight:900;color:var(--primary);
     display:flex;align-items:center;gap:14px;
   }
-  .board-subtitle::after{content:'';flex:1;height:1px;background:rgba(245,158,11,.35)}
+  .board-subtitle::after{content:'';flex:1;height:1px;background:rgba(14,165,233,.35)}
   .board-form{
     background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
     padding:26px;margin-top:28px;display:flex;flex-direction:column;gap:12px;
   }
   .board-form input,.board-form textarea{
-    border:1.5px solid #FDE68A;border-radius:12px;padding:12px 16px;
-    font:inherit;color:var(--text);resize:vertical;background:#FFFEFA;
+    border:1.5px solid #BAE6FD;border-radius:12px;padding:12px 16px;
+    font:inherit;color:var(--text);resize:vertical;background:#F8FDFF;
   }
-  .board-form input:focus,.board-form textarea:focus{outline:none;border-color:var(--sun)}
+  .board-form input:focus,.board-form textarea:focus{outline:none;border-color:var(--sky)}
   .board-form .btn{align-self:flex-end}
+  [hidden]{display:none!important}
+
+  /* ===== 留言前手機號碼認證 ===== */
+  .verify-box{
+    background:var(--card);border:1.5px dashed #BAE6FD;border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;margin-top:28px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .verify-title{font-weight:900;color:var(--primary);font-size:1.02rem}
+  .verify-desc{font-size:.9rem;color:var(--muted)}
+  .verify-desc b{color:#C2410C}
+  .verify-row{display:flex;gap:10px;flex-wrap:wrap}
+  .verify-row input{
+    flex:1;min-width:210px;border:1.5px solid #BAE6FD;border-radius:12px;
+    padding:12px 16px;font:inherit;color:var(--text);background:#F8FDFF;
+  }
+  .verify-row input:focus{outline:none;border-color:var(--sky)}
+  .verify-row .btn{flex:0 0 auto}
+  .verify-hint{font-size:.82rem;color:var(--muted)}
+  .verify-hint b{color:#C2410C;font-size:1rem;letter-spacing:.1em}
+  .verified-bar{
+    margin-top:28px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;
+    padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    font-size:.92rem;color:#065F46;
+  }
+  .link-btn{
+    background:none;border:none;color:var(--sky);font:inherit;font-size:.85rem;
+    cursor:pointer;text-decoration:underline;padding:0;
+  }
+  .msg .phone{
+    font-size:.75rem;color:#0369A1;background:#E0F2FE;
+    border-radius:999px;padding:2px 10px;font-weight:500;
+  }
   .msg{
     display:flex;gap:14px;background:var(--card);border-radius:var(--radius);
     box-shadow:var(--shadow);padding:20px 22px;margin-top:16px;
@@ -273,29 +308,43 @@
   .msg .when{font-size:.8rem;color:var(--muted)}
   .msg .text{margin-top:4px;font-size:.95rem}
   .board-note{margin-top:20px;font-size:.8rem;color:var(--muted);text-align:center}
-  .letter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px;margin-top:36px}
+  /* ===== 手寫信牆：慢速跑馬燈 ===== */
+  .letter-marquee{overflow:hidden;margin-top:24px;padding:18px 0}
+  .letter-track{
+    display:flex;width:max-content;
+    animation:marqueeScroll 80s linear infinite;
+  }
+  .letter-set{display:flex;gap:28px;padding-right:28px}
+  .letter-marquee:hover .letter-track,
+  .letter-marquee:focus-within .letter-track{animation-play-state:paused}
+  @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){
+    .letter-track{animation:none;flex-wrap:wrap}
+    .letter-set{flex-wrap:wrap;padding-right:0}
+  }
+  .letter-marquee .letter-card{flex:0 0 auto;width:240px}
   .letter-card{
-    background:#FFFDF8;border:1px solid #F5E6C8;border-radius:6px;
+    background:#F7FBFF;border:1px solid #BFDBFE;border-radius:6px;
     padding:16px 16px 18px;position:relative;cursor:zoom-in;
-    box-shadow:0 12px 28px rgba(217,119,6,.16);
+    box-shadow:0 12px 28px rgba(2,132,199,.18);
     transition:transform .25s,box-shadow .25s;
   }
   .letter-card:nth-child(odd){transform:rotate(-1.4deg)}
   .letter-card:nth-child(even){transform:rotate(1.2deg)}
-  .letter-card:hover{transform:rotate(0) scale(1.04);box-shadow:0 18px 40px rgba(217,119,6,.26);z-index:2}
+  .letter-card:hover{transform:rotate(0) scale(1.04);box-shadow:0 18px 40px rgba(2,132,199,.3);z-index:2}
   .tape{
     position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);
-    width:92px;height:26px;background:rgba(245,158,11,.22);
-    border-left:2px dashed rgba(245,158,11,.4);border-right:2px dashed rgba(245,158,11,.4);
+    width:92px;height:26px;background:rgba(14,165,233,.25);
+    border-left:2px dashed rgba(14,165,233,.45);border-right:2px dashed rgba(14,165,233,.45);
   }
   .letter-photo{
-    aspect-ratio:3/4;background:#FEF3C7;border-radius:4px;
+    aspect-ratio:3/4;background:#E0F2FE;border-radius:4px;
     overflow:hidden;display:grid;place-items:center;
   }
   .letter-photo img{width:100%;height:100%;object-fit:cover}
   .letter-photo.noimg::before{
     content:'✉️\A待放的加油信\A(請放入 letter 相片)';
-    white-space:pre;text-align:center;color:#C0A16B;font-size:.85rem;line-height:2;
+    white-space:pre;text-align:center;color:#7DA2CC;font-size:.85rem;line-height:2;
   }
   .letter-meta{margin-top:14px;text-align:center}
   .letter-meta .from{font-weight:700;color:var(--primary);font-size:.95rem}
@@ -303,18 +352,18 @@
 
   /* ===== 我們的足跡 ===== */
   .stats{
-    background:linear-gradient(150deg,#FDE047,#FBBF24);
-    color:#713F12;text-align:center;padding:70px 24px;
+    background:linear-gradient(150deg,#38BDF8,#0EA5E9);
+    color:#082F49;text-align:center;padding:70px 24px;
   }
   .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1000px;margin:38px auto 0}
   .stat .num{font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1.2}
-  .stat .num::after{content:'+';color:#92400E}
+  .stat .num::after{content:'+';color:#075985}
   .stat .label{font-size:.95rem;font-weight:700;margin-top:4px}
   .stats .note{margin-top:24px;font-size:.8rem;opacity:.6}
 
   /* ===== 燈箱 ===== */
   .lightbox{
-    position:fixed;inset:0;background:rgba(120,53,15,.92);
+    position:fixed;inset:0;background:rgba(8,47,73,.92);
     display:none;place-items:center;z-index:200;padding:30px;
   }
   .lightbox.open{display:grid}
@@ -335,13 +384,13 @@
     transition:transform .25s,box-shadow .25s;
     display:flex;flex-direction:column;
   }
-  .card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(245,158,11,.26)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(2,132,199,.26)}
   .card .icon{font-size:2rem}
   .card h3{margin:14px 0 8px;font-size:1.08rem;color:var(--primary)}
   .card p{font-size:.92rem;color:var(--muted);flex:1}
   .badge{
     position:absolute;top:18px;right:18px;
-    background:#FEF3C7;color:#A16207;border:1px dashed #FDE68A;
+    background:#E0F2FE;color:#0369A1;border:1px dashed #BAE6FD;
     font-size:.75rem;font-weight:700;padding:3px 12px;border-radius:999px;
   }
   .card.active .badge{background:rgba(234,88,12,.12);color:#C2410C;border:none}
@@ -349,7 +398,7 @@
   .card.coming{opacity:.88}
   .card.coming::after{
     content:'';position:absolute;inset:0;border-radius:var(--radius);
-    border:1.5px dashed rgba(245,158,11,.35);pointer-events:none;
+    border:1.5px dashed rgba(14,165,233,.35);pointer-events:none;
   }
 
   /* ===== 義工招募 ===== */
@@ -413,14 +462,14 @@
   }
   .newsletter input{
     border:none;border-radius:999px;padding:12px 20px;font:inherit;
-    min-width:260px;color:#713F12;
+    min-width:260px;color:#0C4A6E;
   }
   .newsletter .btn{background:#fff;color:#C2410C}
   .newsletter .note{width:100%;font-size:.78rem;opacity:.8}
 
   footer{
     padding:34px 24px;text-align:center;color:var(--muted);font-size:.88rem;
-    border-top:1px solid rgba(245,158,11,.25);
+    border-top:1px solid rgba(14,165,233,.25);
   }
 
   /* ===== 進場動畫 ===== */
@@ -436,18 +485,19 @@
     .tips-grid{grid-template-columns:repeat(2,1fr)}
     .feature{grid-template-columns:1fr}
     .grid{grid-template-columns:repeat(2,1fr)}
-    .letter-grid{grid-template-columns:repeat(2,1fr)}
+    .letter-marquee .letter-card{width:215px}
     .sos-grid{grid-template-columns:1fr}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
     .sun{width:230px;height:230px;top:-70px;right:-70px}
     .sun .core{inset:46px}
   }
   @media(max-width:640px){
-    .support-grid,.pack-grid,.grid,.letter-grid,.tips-grid,.stats-grid{grid-template-columns:1fr}
+    .support-grid,.pack-grid,.grid,.tips-grid,.stats-grid{grid-template-columns:1fr}
+    .letter-marquee .letter-card{width:188px}
     .nav-links{
       display:none;position:absolute;top:100%;left:0;right:0;
-      background:#FFFBEB;flex-direction:column;padding:18px 24px;gap:14px;
-      box-shadow:0 10px 24px rgba(120,53,15,.14);
+      background:#F0F9FF;flex-direction:column;padding:18px 24px;gap:14px;
+      box-shadow:0 10px 24px rgba(3,105,161,.18);
     }
     .nav-links.open{display:flex}
     .menu-btn{display:block}
@@ -497,7 +547,7 @@
     <span class="chip">🤝 情緒支持</span>
     <span class="chip">📦 寄物支援</span>
     <span class="chip">🌱 身心關顧</span>
-    <span class="chip">💌 同路人加油信</span>
+    <span class="chip">💌 同路人加留言</span>
   </div>
   <div class="cta">
     <a class="btn btn-accent" href="#support">了解我們的支持</a>
@@ -529,7 +579,7 @@
       </div>
       <div class="support-card">
         <div class="icon">💌</div>
-        <h3>同路人加油信</h3>
+        <h3>同路人加留言</h3>
         <p>一句話或一封信，與同路人互相打氣——隔著時區，也能傳遞溫暖。</p>
       </div>
     </div>
@@ -557,10 +607,10 @@
           <li>求助渠道與跟進機制，危急時有人接應</li>
           <li>寄物支援：從香港寄出生活物資與關懷包，隔空送上家的溫暖</li>
           <li>情緒與身心支持資源，隨時取用</li>
-          <li>同路人加油信：留言與手寫信，讓鼓勵跨越時區</li>
+          <li>同路人加留言：留言與手寫信，讓鼓勵跨越時區</li>
         </ul>
         <div style="margin-top:24px">
-          <a class="btn btn-accent" href="#letters">看看同路人加油信 →</a>
+          <a class="btn btn-accent" href="#letters">看看同路人加留言 →</a>
         </div>
       </div>
       <div class="visual">
@@ -679,25 +729,53 @@
   </div>
 </section>
 
-<!-- ===== 同路人加油信 ===== -->
+<!-- ===== 同路人加留言 ===== -->
 <section id="letters">
   <div class="wrap reveal">
     <span class="kicker">Encouragement</span>
-    <h2>💌 同路人加油信</h2>
+    <h2>💌 同路人加留言</h2>
     <p class="sub">一句話、一封信——隔著時區，把溫暖傳到彼此手中。</p>
 
     <h3 class="board-subtitle">✍️ 留言打氣</h3>
-    <div class="board-form">
+
+    <!-- 留言前認證：輸入手機號碼 → 驗證碼確認，通過後才能留言 -->
+    <div class="verify-box" id="verifyBox">
+      <div class="verify-title">📱 留言前請先認證手機號碼</div>
+      <p class="verify-desc">為守護留言區，留言前須以手機號碼完成簡單認證。認證後，你的號碼只會顯示<b>頭五位</b>，其後數字全部隱蔽（例如 61234●●●），不會公開完整號碼。</p>
+      <div class="verify-row">
+        <input id="phoneInput" type="tel" inputmode="tel" maxlength="20"
+               placeholder="輸入手機號碼（例如 61234567 或 +852 6123 4567）"
+               onkeydown="if(event.key==='Enter')sendCode()" />
+        <button id="sendBtn" class="btn btn-accent" onclick="sendCode()">發送驗證碼</button>
+      </div>
+      <div class="verify-row" id="codeRow" hidden>
+        <input id="codeInput" inputmode="numeric" maxlength="6" placeholder="輸入 6 位驗證碼"
+               onkeydown="if(event.key==='Enter')verifyCode()" />
+        <button class="btn btn-accent" onclick="verifyCode()">確認認證</button>
+      </div>
+      <p class="verify-hint" id="verifyHint">※ 示範版未有接駁短訊系統，驗證碼會直接顯示於此；正式版將以短訊發送。</p>
+    </div>
+
+    <!-- 已認證狀態列 -->
+    <div class="verified-bar" id="verifiedBar" hidden>
+      <span>✅ 已完成手機號碼認證：<b id="verifiedMask"></b></span>
+      <button class="link-btn" onclick="resetVerify()">更換號碼</button>
+    </div>
+
+    <!-- 認證通過後才顯示的留言表單 -->
+    <div class="board-form" id="boardForm" hidden>
       <input id="msgName" maxlength="20" placeholder="你的暱稱（可留空，將顯示為「一位同路人」）" />
       <textarea id="msgText" rows="3" maxlength="300" placeholder="寫下你想說的話……（例如：畀啲勇氣自己，天總會晴 ☀️）"></textarea>
       <button class="btn btn-accent" onclick="postMessage()">✍️ 留下這句話</button>
     </div>
     <div id="boardList"></div>
-    <p class="board-note">※ 示範版留言只會儲存於你自己的瀏覽器；正式版的留言將經簡單審核後公開顯示。</p>
+    <p class="board-note">※ 留言前須完成手機號碼認證；認證後號碼只會顯示頭五位，其後數字全部隱蔽。示範版留言只會儲存於你自己的瀏覽器；正式版的留言將經簡單審核後公開顯示。</p>
 
     <h3 class="board-subtitle">🖼 手寫信牆</h3>
-    <p class="sub">一筆一畫的溫度，從香港寄到你的書桌前。點擊信件可放大細看。</p>
-    <div class="letter-grid" id="letterGrid"></div>
+    <p class="sub">一筆一畫的溫度，從香港寄到你的書桌前。信件會以慢速跑馬燈輪流展示——游標移上會暫停，點擊信件可放大細看。</p>
+    <div class="letter-marquee" id="letterMarquee">
+      <div class="letter-track" id="letterTrack"></div>
+    </div>
     <p class="board-note">※ 想加入你的手寫信？把相片命名為 letter4.jpg 放到網站資料夾，並在程式碼的 letters 清單加一項即可。</p>
   </div>
 </section>
@@ -705,13 +783,13 @@
 <!-- ===== 我們的足跡 ===== -->
 <div class="stats" id="stats">
   <div class="wrap">
-    <span class="kicker" style="color:#92400E">Our Footprints</span>
-    <h2 style="color:#713F12">我們的足跡</h2>
+    <span class="kicker" style="color:#075985">Our Footprints</span>
+    <h2 style="color:#082F49">我們的足跡</h2>
     <div class="stats-grid">
-      <div class="stat"><div class="num" data-target="128">0</div><div class="label">關懷包寄出</div></div>
-      <div class="stat"><div class="num" data-target="356">0</div><div class="label">深夜陪談時數</div></div>
-      <div class="stat"><div class="num" data-target="84">0</div><div class="label">手寫加油信</div></div>
-      <div class="stat"><div class="num" data-target="46">0</div><div class="label">義工夥伴</div></div>
+      <div class="stat"><div class="num" data-target="18">0</div><div class="label">關懷包寄出</div></div>
+      <div class="stat"><div class="num" data-target="8">0</div><div class="label">港夜陪談時數</div></div>
+      <div class="stat"><div class="num" data-target="3">0</div><div class="label">電郵回信</div></div>
+      <div class="stat"><div class="num" data-target="1">0</div><div class="label">義工夥伴</div></div>
     </div>
     <p class="note">※ 以上為示範數字，正式數據將於網站推出時更新。</p>
   </div>
@@ -732,7 +810,7 @@
   <div class="wrap reveal">
     <div class="volunteer">
       <h3>想成為別人生命中的光？</h3>
-      <p>我們正在招募傾談義工、寫信義工與物資包裝義工——你的小小付出，可以照亮另一位同學的留學路。</p>
+      <p>我們正在招募傾談義工、與物資包裝義工——你的小小付出，可以照亮另一位同學的留學路。</p>
       <a class="btn" href="#contact">加入義工行列 →</a>
     </div>
   </div>
@@ -746,11 +824,11 @@
     <div class="faq">
       <details>
         <summary>誰可以求助？</summary>
-        <div class="ans">所有在香港以外升學的香港學生及其家人，均可免費使用我們的支援服務。</div>
+        <div class="ans">所有在香港以外升學的香港學生，均可使用我們的支援服務。</div>
       </details>
       <details>
         <summary>使用服務需要收費嗎？</summary>
-        <div class="ans">目前所有支援均屬免費。部分未來計劃或會有少量活動費用，詳情將於推出時公布。</div>
+        <div class="ans">部分需要,詳情需相議。</div>
       </details>
       <details>
         <summary>我的資料會保密嗎？</summary>
@@ -766,7 +844,7 @@
       </details>
       <details>
         <summary>加油信的留言會公開顯示嗎？</summary>
-        <div class="ans">示範版的留言只會儲存於你自己的瀏覽器內；正式版的留言將經簡單審核後公開顯示，並設有檢舉機制。</div>
+        <div class="ans">留言前須以手機號碼完成簡單認證；公開時只會顯示號碼頭五位，其後數字全部隱蔽，不會公開完整號碼。正式版的留言將經簡單審核後公開顯示，並設有檢舉機制；示範版的留言則只會儲存於你自己的瀏覽器內。</div>
       </details>
       <details>
         <summary>我遇到緊急情況，應該怎樣做？</summary>
@@ -789,7 +867,7 @@
     <div class="sos-grid">
       <div class="sos-card">
         <div class="name">🚨 當地緊急服務</div>
-        <div class="tel">999 / 911 / 000</div>
+        <div class="tel">999</div>
         <div class="desc">視乎你身處的國家，先確保自身安全。</div>
       </div>
       <div class="sos-card">
@@ -830,7 +908,7 @@
       <p>無論是求助、傾訴，還是想參與義工工作——晴天雨天，我們都在。</p>
       <div class="contact-list">
         <!-- ⚠️ 請替換為真實聯絡方式 -->
-        <a class="btn btn-ghost" href="mailto:info@example.org">📧 電郵：info@example.org</a>
+        <a class="btn btn-ghost" href="mailto:gid.powerup@gmail.com">📧 電郵：gid.powerup@gmail.com</a>
         <a class="btn btn-ghost" href="#">💬 WhatsApp</a>
         <a class="btn btn-ghost" href="#">📷 Instagram</a>
       </div>
@@ -878,15 +956,15 @@ function esc(s){
 const BOARD_KEY = 'fengyu_board';
 
 const defaultMsgs = [
-  { name: '小曦 · 曼徹斯特', time: '3 小時前',
+  { name: '小儀 · 曼徹斯特', phone: '91012●●●', time: '3 小時前',
     text: '第一次自己搬屋、開戶、搭錯巴士，原來我都做得到。大家加油！' },
-  { name: '阿文 · 多倫多', time: '1 日前',
+  { name: '阿文 · 多倫多', phone: '63790●●●', time: '1 日前',
     text: '考試週好大壓力，但見到大家喺度，就覺得冇咁孤單。多謝大家 ☀️' },
-  { name: 'Karen · 悉尼', time: '2 日前',
+  { name: 'Karen · 悉尼', phone: '65012●●●', time: '2 日前',
     text: '歡迎新嚟嘅同學！有咩想問隨時喺度問，我哋都試過迷路。' },
-  { name: '阿嵐 · 墨爾本', time: '3 日前',
+  { name: '阿嵐 · 墨爾本', phone: '98345●●●', time: '3 日前',
     text: '今日終於去咗學校輔導處傾咗一次，原來開口求助唔係弱點。' },
-  { name: 'Ching · 溫哥華', time: '4 日前',
+  { name: 'Ching · 溫哥華', phone: '61827●●●', time: '4 日前',
     text: '收到寄嚟嘅關懷包，開箱嗰刻真係眼濕濕。多謝你哋！📦' }
 ];
 
@@ -911,6 +989,7 @@ function renderBoard(){
       <div>
         <div class="head">
           <span class="who">${esc(m.name)}</span>
+          ${m.phone ? `<span class="phone">📱 ${esc(m.phone)}</span>` : ''}
           <span class="when">${m.t ? fmtTime(m.t) : m.time}</span>
         </div>
         <div class="text">${esc(m.text)}</div>
@@ -918,14 +997,98 @@ function renderBoard(){
     </div>`).join('');
 }
 
+/* ===== 留言前手機號碼認證（示範版）=====
+   流程：輸入手機號碼 → 發送驗證碼 → 輸入驗證碼確認 → 才能留言。
+   公開顯示時只顯示號碼頭五位，其後數字全部以 ● 隱蔽。 */
+const VERIFY_KEY = 'fengyu_verified';
+let verifiedPhone = '';   // 已隱蔽的號碼（頭五位 + ●）
+let sentCode = '';        // 示範版驗證碼
+let resendTimer = null;
+
+function maskPhone(raw){
+  const digits = raw.replace(/\D/g,'');
+  if(digits.length <= 5) return digits;
+  return digits.slice(0,5) + '●'.repeat(digits.length - 5);
+}
+
+function showVerifyUI(){
+  document.getElementById('verifyBox').hidden = !!verifiedPhone;
+  document.getElementById('verifiedBar').hidden = !verifiedPhone;
+  document.getElementById('boardForm').hidden = !verifiedPhone;
+  if(verifiedPhone){
+    document.getElementById('verifiedMask').textContent = verifiedPhone;
+  }
+}
+
+function sendCode(){
+  const input = document.getElementById('phoneInput');
+  const hint = document.getElementById('verifyHint');
+  const digits = input.value.replace(/\D/g,'');
+  if(digits.length < 8 || digits.length > 15){
+    hint.innerHTML = '⚠️ 請輸入有效的手機號碼（8 至 15 位數字，可包含國家代碼）。';
+    return;
+  }
+  sentCode = String(Math.floor(100000 + Math.random() * 900000));
+  document.getElementById('codeRow').hidden = false;
+  document.getElementById('codeInput').focus();
+  hint.innerHTML = `📱 驗證碼已發送至 <b>${esc(maskPhone(digits))}</b>。<br>※ 示範版未有接駁短訊系統，你的驗證碼為 <b>${sentCode}</b>（正式版將以短訊發送，不會顯示於頁面）。`;
+  // 60 秒冷卻後才可重新發送
+  const btn = document.getElementById('sendBtn');
+  let sec = 60;
+  btn.disabled = true;
+  clearInterval(resendTimer);
+  resendTimer = setInterval(() => {
+    sec--;
+    if(sec <= 0){
+      clearInterval(resendTimer);
+      btn.disabled = false;
+      btn.textContent = '重新發送驗證碼';
+    } else {
+      btn.textContent = `重新發送（${sec} 秒）`;
+    }
+  }, 1000);
+}
+
+function verifyCode(){
+  const hint = document.getElementById('verifyHint');
+  const val = document.getElementById('codeInput').value.trim();
+  if(!sentCode){ hint.innerHTML = '⚠️ 請先按「發送驗證碼」。'; return; }
+  if(val !== sentCode){ hint.innerHTML = '⚠️ 驗證碼不正確，請重新輸入。'; return; }
+  verifiedPhone = maskPhone(document.getElementById('phoneInput').value);
+  try{ sessionStorage.setItem(VERIFY_KEY, verifiedPhone); }catch(e){}
+  clearInterval(resendTimer);
+  showVerifyUI();
+  renderBoard();
+}
+
+function resetVerify(){
+  verifiedPhone = ''; sentCode = '';
+  try{ sessionStorage.removeItem(VERIFY_KEY); }catch(e){}
+  document.getElementById('phoneInput').value = '';
+  document.getElementById('codeInput').value = '';
+  document.getElementById('codeRow').hidden = true;
+  document.getElementById('verifyHint').textContent = '※ 示範版未有接駁短訊系統，驗證碼會直接顯示於此；正式版將以短訊發送。';
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = false;
+  btn.textContent = '發送驗證碼';
+  clearInterval(resendTimer);
+  showVerifyUI();
+}
+
+(function initVerify(){
+  try{ verifiedPhone = sessionStorage.getItem(VERIFY_KEY) || ''; }catch(e){}
+  showVerifyUI();
+})();
+
 function postMessage(){
+  if(!verifiedPhone){ alert('請先完成手機號碼認證，才可以留言 🙂'); return; }
   const nameInput = document.getElementById('msgName');
   const textInput = document.getElementById('msgText');
   const name = nameInput.value.trim() || '一位同路人';
   const text = textInput.value.trim();
   if(!text){ alert('請先寫下想說的話 🙂'); return; }
   const arr = loadBoard();
-  arr.unshift({ name: name, text: text, t: Date.now() });
+  arr.unshift({ name: name, phone: verifiedPhone, text: text, t: Date.now() });
   saveBoard(arr);
   textInput.value = '';
   renderBoard();
@@ -935,7 +1098,7 @@ renderBoard();
 
 /* ===== 加油信・手寫信牆 ===== */
 const letters = [
-  { img: 'letter1.jpg', from: '中五學生 小桐',  city: '香港' },
+  { img: 'letter1.jpg', from: '中五學生 小志',  city: '香港' },
   { img: 'letter2.jpg', from: '義工阿May',      city: '香港' },
   { img: 'letter3.jpg', from: '師姐 Vivian',    city: '曾留學倫敦' }
   /* 加第四封信範例：
@@ -943,7 +1106,7 @@ const letters = [
   */
 ];
 
-document.getElementById('letterGrid').innerHTML = letters.map((l,i) => `
+const letterSetHTML = letters.map((l,i) => `
   <div class="letter-card" onclick="openLightbox('${l.img}')" title="點擊放大">
     <div class="tape"></div>
     <div class="letter-photo">
@@ -955,6 +1118,11 @@ document.getElementById('letterGrid').innerHTML = letters.map((l,i) => `
       <div class="city">${esc(l.city)}</div>
     </div>
   </div>`).join('');
+
+/* 跑馬燈：內容重複兩份，動畫平移 50% 即可無縫循環（速度見 CSS 的 marqueeScroll） */
+document.getElementById('letterTrack').innerHTML =
+  `<div class="letter-set">${letterSetHTML}</div>` +
+  `<div class="letter-set" aria-hidden="true">${letterSetHTML}</div>`;
 
 function openLightbox(src){
   document.getElementById('lightboxImg').src = src;
@@ -1008,10 +1176,10 @@ function countUp(el){
 
 /* ===== 未來計劃 ===== */
 const programs = [
-  { icon:'🌿', name:'放鬆支援計劃', desc:'為繃緊的你提供減壓工作坊、靜觀練習與伸展活動，讓身心有喘息的空間。', status:'coming' },
-  { icon:'⚡', name:'快速調整計劃', desc:'突發狀況來臨時，提供快速應變指引與轉介支援，穩住每一個當下。', status:'coming' },
-  { icon:'🎧', name:'聽讀放鬆心情計劃', desc:'以音樂、有聲書與閱讀清單陪伴你，隨時隨地安放心情、補充能量。', status:'coming' },
-  { icon:'💬', name:'傾計計劃', desc:'以廣東話配對義工一對一傾談——搵個屋企人咁樣嘅人，講吓心事。', status:'coming' }
+  { icon:'🌿', name:'放鬆分享支援', desc:'為繃緊的你提供減壓工作坊、靜觀練習與伸展活動，讓身心有喘息的空間。', status:'coming' },
+  { icon:'⚡', name:'快速調整情緒', desc:'突發狀況來臨時，提供快速應變指引與轉介支援，穩住每一個當下。', status:'coming' },
+  { icon:'🎧', name:'聽讀故事計劃', desc:'以音樂、有聲書與閱讀清單陪伴你，隨時隨地安放心情、補充能量。', status:'coming' },
+  { icon:'💬', name:'預約傾計', desc:'以廣東話配對義工一對一傾談——搵個屋企人咁樣嘅人，講吓心事。', status:'coming' }
 ];
 
 const grid = document.getElementById('programGrid');
